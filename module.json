@@ -4,7 +4,7 @@
   "description": "",
   "version": "#{VERSION}#",
   "compatibility": {
-    "minimun": "13",
+    "minimun": "14",
     "verified": "14"
   },
   "authors": [

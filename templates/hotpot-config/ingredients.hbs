@@ -7,7 +7,7 @@
         </div>
         <ul class="ingredients-list scrollable">
             {{#each ingredients}}
-            <li class="item" data-item-id="{{@key}}">
+            <li class="item" data-item-id="{{document.id}}">
                 <div class="item-row">
                     <div class="item-column item-name">
                         <img src="{{img}}" alt="{{name}}">
@@ -31,7 +31,7 @@
 
                         <input
                             class="quantity-input"
-                            name="ingredients.{{@key}}.quantity"
+                            name="system.ingredients.{{document.id}}.quantity"
                             max="{{document.system.quantity}}"
                             type="number"
                             value="{{quantity}}"
@@ -50,6 +50,7 @@
                         <a
                             class="item-control fa-regular fa-globe"
                             data-action="openIngredient"
+                            data-uuid="{{document.uuid}}"
                             data-tooltip="Open Ingredient Sheet"
                         ></a>
                         {{/if}}

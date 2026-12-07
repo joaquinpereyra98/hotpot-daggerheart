@@ -40,6 +40,7 @@ export default class HotpotConfig extends HandlebarsApplicationMixin(
       removeIngredient: HotpotConfig.#onRemoveIngredient,
       modifyInputNumber: HotpotConfig.#onModifyInputNumber,
       collectMatched: HotpotConfig.#onCollectMatched,
+      openIngredient: HotpotConfig.#onOpenIngredient,
       rollFlavor: HotpotConfig.#onRollFlavor,
       finishHotpot: HotpotConfig.#onFinishHotpot,
       modifyDiePool: {
@@ -451,6 +452,16 @@ export default class HotpotConfig extends HandlebarsApplicationMixin(
     const newValue = Math.max(0, currentValue + addend);
     return this.#submitUpdate({ [name]: newValue });
   }
+
+    /**
+     * @type {ChatMessagesClickAction}
+     * @this {HotpotChatMessage}
+     */
+    static #onOpenIngredient(_event, target) {
+      const uuid = target.dataset.uuid;
+      const doc = foundry.utils.fromUuidSync(uuid);
+      doc?.sheet?.render({ force: true });
+    }
 
   /**
    * @type {ApplicationClickAction}
